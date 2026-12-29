@@ -1,0 +1,15 @@
+# 打包产物（构建生成，不在仓库里跟踪）
+dist/
+*.skill
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# 预览临时文件
+*.png
+*.edge-tmp/

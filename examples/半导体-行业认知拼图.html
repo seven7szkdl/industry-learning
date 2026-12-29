@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体 · 行业认知拼图</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#ffffff; --ink:#1b1f2a; --muted:#5b6270;
+    --primary:#1f3a5f; --primary-soft:#e8eef6; --accent:#d95d39; --accent-soft:#fbeee9;
+    --green:#2e7d5b; --green-soft:#e7f3ed; --amber:#b7791f; --amber-soft:#fbf3e2;
+    --red:#b03a2e; --red-soft:#f9e9e6; --line:#e4dfd6; --line-strong:#cfc8bb;
+    --radius:14px; --shadow:0 1px 2px rgba(27,31,42,.04),0 6px 18px rgba(27,31,42,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:14.5px;line-height:1.65;}
+  .wrap{max-width:1120px;margin:0 auto;padding:34px 26px 48px}
+  .mono{font-family:ui-monospace,"SF Mono",Consolas,Menlo,monospace}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:6px 0 26px;border-bottom:2px solid var(--ink)}
+  .kicker{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .kicker .tag{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:700}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+  .hero h1{font-size:44px;line-height:1.18;margin:0 0 12px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:16px;color:#39404d;max-width:860px;margin:0 0 18px}
+  .metas{display:flex;flex-wrap:wrap;gap:8px}
+  .meta{font-size:12px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;color:var(--muted)}
+  .meta b{color:var(--ink)}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow)}
+  .stat .num{font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--primary);line-height:1.15}
+  .stat .num small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+  .stat .cap{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+  /* ---------- Section ---------- */
+  section{margin-top:40px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-num{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.08em;font-family:ui-monospace,Consolas,monospace}
+  .sec-head h2{font-size:23px;margin:0;letter-spacing:-.01em}
+  .takeaway{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .takeaway b{color:var(--ink)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .ref{font-size:10.5px;color:#8a909c;vertical-align:super;margin-left:1px;font-family:ui-monospace,Consolas,monospace}
+
+  /* ---------- Chain ---------- */
+  .chain{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1.05fr;gap:0;align-items:stretch}
+  .chain .node{padding:14px 14px 13px;border-right:1px dashed var(--line-strong);position:relative}
+  .chain .node:last-child{border-right:0}
+  .node .stage{font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin-bottom:2px}
+  .node h3{font-size:15.5px;margin:0 0 4px}
+  .node p{font-size:12.5px;color:var(--muted);margin:0 0 8px;line-height:1.55}
+  .node .scale{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:8px;padding:4px 8px;display:inline-block}
+  .node .players{font-size:11.5px;color:#6a707c;margin-top:6px;line-height:1.5}
+  .flowline{font-size:11.5px;color:var(--muted);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .flowline .arrow{color:var(--accent);font-weight:700}
+  .hint{font-size:12px;color:var(--muted);margin:8px 2px 0}
+
+  /* ---------- Company cards ---------- */
+  .companies{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .co{padding:14px 13px 13px;display:flex;flex-direction:column}
+  .co .badge-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);letter-spacing:.02em}
+  .pill.alt{background:var(--accent-soft);color:var(--accent)}
+  .pill.gray{background:#f0ede7;color:var(--muted)}
+  .co .code{font-size:10.5px;color:#9aa0ac;font-family:ui-monospace,Consolas,monospace}
+  .co h3{font-size:18px;margin:0 0 8px}
+  .qa{font-size:12px;line-height:1.5;margin:0 0 5px}
+  .qa b{display:block;font-size:10.5px;color:#8a909c;font-weight:600;letter-spacing:.04em;margin-bottom:0}
+  .co .kpi{margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink);font-weight:700}
+  .co .kpi span{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  /* ---------- Bars ---------- */
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch}
+  .pad{padding:16px 18px}
+  .bar-row{display:grid;grid-template-columns:128px 1fr 58px;align-items:center;gap:10px;padding:4px 0}
+  .bar-row .lbl{font-size:12px;color:#454b57;line-height:1.3}
+  .bar-row .lbl small{display:block;color:#9aa0ac;font-size:10.5px}
+  .bar-row .val{font-size:12px;font-weight:700;color:var(--primary);text-align:right;font-family:ui-monospace,Consolas,monospace}
+  .track{height:10px;border-radius:0 6px 6px 0;background:#f0ece4;overflow:hidden}
+  .fill{height:100%;border-radius:0 6px 6px 0;background:var(--primary)}
+  .fill.accent{background:var(--accent)}
+  .fill.green{background:var(--green)}
+  .fill.amber{background:var(--amber)}
+  .fill.red{background:var(--red)}
+  .pad h4{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .note{font-size:11px;color:#8a909c;margin-top:8px;line-height:1.5}
+  .insights{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .insights li{font-size:13px;line-height:1.55;padding-left:16px;position:relative}
+  .insights li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .insights li b{font-weight:700}
+
+  /* ---------- Voice ---------- */
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .voice{padding:16px 18px}
+  .voice h4{font-size:13px;margin:0 0 10px;color:var(--primary);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+  .voice h4 .n{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:var(--primary);color:#fff;border-radius:5px;padding:0 5px}
+  .voice ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .voice li{font-size:12.5px;line-height:1.55;border-bottom:1px dashed var(--line);padding-bottom:9px}
+  .voice li:last-child{border-bottom:0;padding-bottom:0}
+  .voice li b{display:block;font-size:13px}
+  .voice li q{quotes:"“" "”";color:#39404d}
+  .callout{margin-top:14px;padding:12px 16px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:13.5px}
+  .callout b{color:var(--accent)}
+
+  /* ---------- Cross table ---------- */
+  table.cross{width:100%;border-collapse:collapse;font-size:12.5px;overflow:hidden}
+  table.cross th{text-align:left;font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:11px 14px;border-bottom:2px solid var(--ink);background:#fbfaf7}
+  table.cross td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+  table.cross tr:last-child td{border-bottom:0}
+  table.cross td:first-child{font-weight:600;width:22%}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:var(--green-soft);color:var(--green)}
+  .badge.warn{background:var(--amber-soft);color:var(--amber)}
+  .badge.single{background:#f0ede7;color:var(--muted)}
+  .badge-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:3px}
+
+  /* ---------- Gaps & sources ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1.25fr;gap:14px}
+  .gaps{padding:16px 18px}
+  .gaps ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65}
+  .gaps li{margin-bottom:6px}
+  .gaps .next{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+  .sources{padding:16px 18px;font-size:11px;line-height:1.65;color:#5b6270}
+  .sources li{margin-bottom:5px;list-style:none;padding-left:24px;text-indent:-24px}
+  .sources ol{margin:0;padding:0;columns:2;column-gap:22px}
+  .sources a{color:var(--primary);text-decoration:none;border-bottom:1px dotted var(--line-strong);word-break:break-all}
+
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line-strong);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+
+  @media (max-width:960px){
+    .companies{grid-template-columns:repeat(3,1fr)}
+    .chain{grid-template-columns:1fr 1fr}
+    .chain .node{border-right:0;border-bottom:1px dashed var(--line-strong)}
+    .split{grid-template-columns:1fr}
+    .voices{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .sources ol{columns:1}
+  }
+  @media (max-width:680px){
+    .wrap{padding:22px 16px 36px}
+    .hero h1{font-size:32px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .companies{grid-template-columns:1fr 1fr}
+    .chain{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:104px 1fr 52px}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    .card,.stat{box-shadow:none}
+    .card,.stat,.co,.node,tr,section{break-inside:avoid}
+    .sources ol{columns:2}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="kicker">
+      <span class="tag"><span class="dot"></span>INDUSTRY LEARNING MAP · 五步拼图</span>
+      <span>数据口径：2025 全年 ｜ 生成：2026-12-29 ｜ 来源 18 条</span>
+    </div>
+    <h1>半导体 · 行业<em>认知拼图</em></h1>
+    <p class="lede">把沙子变成会思考的芯片：上游卖铲子（EDA、设备、材料），中游画图纸（设计）、造芯片（代工）、穿衣服（封测），下游装进手机、汽车和机房。2025 年全球 7,917 亿美元，<b>AI 算力是唯一的主增长引擎</b>，而利润最厚的地方是「不可替代」的环节。</p>
+    <div class="metas">
+      <span class="meta"><b>7,917 亿美元</b> 全球销售额</span>
+      <span class="meta"><b>1,351 亿美元</b> 全球设备市场</span>
+      <span class="meta"><b>69.9%</b> 台积电代工份额</span>
+      <span class="meta"><b>21%</b> 中国大陆设备国产化率</span>
+    </div>
+  </header>
+
+  <!-- ============ STATS ============ -->
+  <div class="stats">
+    <div class="stat"><div class="num">7,917<small>亿美元</small></div><div class="cap">2025 全球半导体销售额（+25.6%）<span class="ref">[1]</span></div></div>
+    <div class="stat"><div class="num">1,937<small>亿美元</small></div><div class="cap">英伟达数据中心年收入，占其营收约 90%<span class="ref">[8]</span></div></div>
+    <div class="stat"><div class="num">59.9<small>%</small></div><div class="cap">台积电毛利率；7nm 及以下占晶圆收入 74%<span class="ref">[9]</span></div></div>
+    <div class="stat"><div class="num">93.5<small>%</small></div><div class="cap">中芯国际 2025 产能利用率，毛利率 21%<span class="ref">[10]</span></div></div>
+  </div>
+
+  <!-- ============ 01 产业链 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>产业链：谁把什么卖给谁</h2></div>
+    <p class="takeaway">钱从下游往上游流：<b>终端</b> 付钱给 <b>设计公司</b>，设计公司付 <b>代工厂</b> 流片费，代工厂向 <b>设备/材料/EDA</b> 买工具和原料；<b>封测</b> 夹在代工和终端之间。</p>
+    <div class="card chain">
+      <div class="node">
+        <div class="stage">上游 · 卖铲子</div>
+        <h3>EDA / 设备 / 材料</h3>
+        <p>芯片设计软件、光刻/刻蚀/薄膜设备、硅片与光刻胶</p>
+        <span class="scale">设备 1,351 亿美元 · 材料 732 亿 · EDA+IP ~180 亿</span>
+        <div class="players">ASML · 应用材料 · KLA · 北方华创 · 信越 · Synopsys</div>
+      </div>
+      <div class="node">
+        <div class="stage">中游 ①</div>
+        <h3>芯片设计</h3>
+        <p>画图纸（Fabless），交给代工制造</p>
+        <span class="scale">Top10 营收 3,594 亿美元（+44%）</span>
+        <div class="players">英伟达 · 博通 · 高通 · AMD · 联发科</div>
+      </div>
+      <div class="node">
+        <div class="stage">中游 ②</div>
+        <h3>晶圆代工</h3>
+        <p>把图纸造出来：先进制程 + 成熟制程</p>
+        <span class="scale">Top10 1,695 亿美元；台积电 69.9%</span>
+        <div class="players">台积电 · 三星 · 中芯国际 · 联电 · 格芯 · 华虹</div>
+      </div>
+      <div class="node">
+        <div class="stage">中游 ③</div>
+        <h3>封装测试</h3>
+        <p>传统封测 + 先进封装（2.5D/3D/Chiplet）</p>
+        <span class="scale">OSAT 3,332 亿元；先进封装 531–550 亿美元</span>
+        <div class="players">日月光 · 安靠 · 长电 · 通富 · 华天</div>
+      </div>
+      <div class="node">
+        <div class="stage">下游 · 花钱的人</div>
+        <h3>终端应用</h3>
+        <p>通信、汽车、数据中心、消费电子、工业</p>
+        <span class="scale">中国结构：通信 32% / 汽车 22% / 数据处理 22% / 消费 15%</span>
+        <div class="players">手机厂 · 车企 · 云厂商 · 服务器/PC 厂</div>
+      </div>
+    </div>
+    <div class="flowline">
+      <span>上游工具与原料</span><span class="arrow">→</span><span>设计</span><span class="arrow">→</span><span>制造</span><span class="arrow">→</span><span>封测</span><span class="arrow">→</span><span>终端</span>
+      <span style="margin-left:auto;color:#8a909c">参考 [1][2][3][4][5][6][17]</span>
+    </div>
+  </section>
+
+  <!-- ============ 02 五家公司 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>五家代表公司：卖什么 · 卖给谁 · 靠什么赚钱</h2></div>
+    <p class="takeaway">覆盖五个位置：<b>英伟达</b>（设计）、<b>台积电</b>（代工）、<b>ASML</b>（设备）、<b>中芯国际</b>（中国大陆代工）、<b>北方华创</b>（中国大陆设备）。</p>
+    <div class="companies">
+      <div class="card co">
+        <div class="badge-row"><span class="pill alt">设计 · Fabless</span><span class="code">NVDA</span></div>
+        <h3>英伟达</h3>
+        <div class="qa"><b>卖什么</b>GPU + 网络 + CUDA 软件生态</div>
+        <div class="qa"><b>卖给谁</b>云厂商/企业/主权 AI；玩家（小头）</div>
+        <div class="qa"><b>靠什么赚钱</b>数据中心占约 90%；CUDA 生态锁定 + 高端算力定价权</div>
+        <div class="kpi">FY2026 营收 2,159 亿美元（+65%）<span>毛利率 71.1% · 数据中心 1,937 亿 <span class="ref">[8]</span></span></div>
+      </div>
+      <div class="card co">
+        <div class="badge-row"><span class="pill">晶圆代工</span><span class="code">TSM</span></div>
+        <h3>台积电</h3>
+        <div class="qa"><b>卖什么</b>3/5/7nm 先进制程代工 + CoWoS 先进封装</div>
+        <div class="qa"><b>卖给谁</b>英伟达、苹果、AMD、高通、联发科等 Fabless</div>
+        <div class="qa"><b>靠什么赚钱</b>先进制程溢价 + 良率 + 客户生态（认证 IP 9.3 万项）</div>
+        <div class="kpi">2025 营收 1,220 亿美元（+35.9%）<span>毛利率 59.9% · HPC 占 58% <span class="ref">[9]</span></span></div>
+      </div>
+      <div class="card co">
+        <div class="badge-row"><span class="pill">设备 · 光刻</span><span class="code">ASML</span></div>
+        <h3>ASML</h3>
+        <div class="qa"><b>卖什么</b>EUV（独家）/DUV 光刻机 + 量检测 + 装机服务</div>
+        <div class="qa"><b>卖给谁</b>台积电、三星、英特尔、SK 海力士、美光</div>
+        <div class="qa"><b>靠什么赚钱</b>EUV 垄断定价权 + 存量装机服务（占营收 25%）</div>
+        <div class="kpi">2025 净销售额 326.7 亿欧元<span>毛利率 52.8% · EUV 116 亿欧元 <span class="ref">[7]</span></span></div>
+      </div>
+      <div class="card co">
+        <div class="badge-row"><span class="pill gray">中国大陆 · 代工</span><span class="code">SMIC</span></div>
+        <h3>中芯国际</h3>
+        <div class="qa"><b>卖什么</b>成熟制程代工（8/12 英寸为主）</div>
+        <div class="qa"><b>卖给谁</b>中国区占 87.6%；消费电子 47%、手机 22%</div>
+        <div class="qa"><b>靠什么赚钱</b>高产能利用率（93.5%）+ 本土化替代；折旧压毛利</div>
+        <div class="kpi">2025 营收 93.27 亿美元（+16.2%）<span>毛利率 21.0% · 净利 +39% <span class="ref">[10]</span></span></div>
+      </div>
+      <div class="card co">
+        <div class="badge-row"><span class="pill gray">中国大陆 · 设备</span><span class="code">002371</span></div>
+        <h3>北方华创</h3>
+        <div class="qa"><b>卖什么</b>刻蚀、薄膜沉积、热处理、清洗、离子注入设备</div>
+        <div class="qa"><b>卖给谁</b>中国大陆晶圆厂</div>
+        <div class="qa"><b>靠什么赚钱</b>设备国产替代 + 产品线最全；研发高投入摊薄利润</div>
+        <div class="kpi">2025 营收 393.5 亿元（+30.9%）<span>毛利率 40.1% · 新增 4,747 人 <span class="ref">[11]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 招聘信号 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>招聘信号：企业在做什么</h2></div>
+    <p class="takeaway">2026 年 1–9 月芯片行业新发职位 <b>+22.2%</b>，平均年薪 29.19 万元（+8.8%）；但扩招最猛的不是「制程」，而是 <b>Chiplet、先进封装、数字后端、设备</b>。<span class="ref">[12]</span></p>
+    <div class="split">
+      <div class="card pad">
+        <h4>2026 年 1–9 月 · 新发职位同比增速（Top 职能）</h4>
+        <div class="bar-row"><div class="lbl">Chiplet 相关<small>平均年薪 64.95 万，行业均值 2.2 倍</small></div><div class="track"><div class="fill accent" style="width:100%"></div></div><div class="val">+211%</div></div>
+        <div class="bar-row"><div class="lbl">先进封装<small>平均年薪 42.24 万</small></div><div class="track"><div class="fill accent" style="width:63.8%"></div></div><div class="val">+135%</div></div>
+        <div class="bar-row"><div class="lbl">数字后端工程师</div><div class="track"><div class="fill" style="width:57.4%"></div></div><div class="val">+121%</div></div>
+        <div class="bar-row"><div class="lbl">半导体设备工程师</div><div class="track"><div class="fill" style="width:39.2%"></div></div><div class="val">+83%</div></div>
+        <div class="bar-row"><div class="lbl">模拟版图设计</div><div class="track"><div class="fill" style="width:35.9%"></div></div><div class="val">+76%</div></div>
+        <div class="bar-row"><div class="lbl">IC 验证工程师</div><div class="track"><div class="fill" style="width:32.8%"></div></div><div class="val">+69%</div></div>
+        <div class="note">来源：猎聘大数据（经第一财经报道）<span class="ref">[12]</span>。校招：2026 校招岗位 +约 20%，技术岗占比 &gt;65.5%，模拟芯片设计平均月薪 3.16 万元 <span class="ref">[13]</span>。</div>
+      </div>
+      <div class="card pad">
+        <h4>这组数字在说什么</h4>
+        <ul class="insights">
+          <li><b>重心迁移：</b>从「制程微缩」转向「先进封装 + 系统集成」——Chiplet 与先进封装岗位增速是传统职能的 2–3 倍。</li>
+          <li><b>国产设备在扩产品线：</b>设备工程师 +83%；北方华创一年新增 4,747 人、研发费用 +47% <span class="ref">[11]</span>。</li>
+          <li><b>制造岗是另一套价码：</b>长鑫本科 12.5–15K/月、中芯 10.5–15K/月，低于设计岗；且被曝月加班 30–80 小时 <span class="ref">[13][16]</span>。</li>
+          <li><b>高端架构师一将难求：</b>AI 芯片架构师岗位增速 +61%，Chiplet 架构师年薪可到 180 万，全国符合条件者约 200–300 人 <span class="ref">[12]</span>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 消费者声音 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>真实需求：终端吐槽 + 下游客户</h2></div>
+    <p class="takeaway">半导体是 B2B 行业，「消费者差评」要拆成两条线看：<b>终端用户对芯片载体的吐槽</b> + <b>下游客户用订单投票</b>。</p>
+    <div class="voices">
+      <div class="card voice">
+        <h4><span class="n">A</span>终端消费者：对成品（显卡/手机/国产芯片）的吐槽</h4>
+        <ul>
+          <li><b>显卡买不起</b>RTX 5090 首发 1,999 美元（比上代 +400 美元）；国内 5090D 现货约 3.5 万元（国行价 2 倍），5090 二手一度炒到 3–8 万元。<span class="ref">[14][15]</span></li>
+          <li><b>品控翻车</b>部分 RTX 50 系显卡 ROP 单元缺失（性能约 -4%~11%）、驱动更新「变砖」、12VHPWR 烧接口争议。<span class="ref">[14]</span></li>
+          <li><b>手机芯片发热</b><q>玩大型游戏的话，手机背部还是会发热</q>——重载游戏 4.8–7.2W、机身 44–46℃。</li>
+          <li><b>国产 GPU 还在追</b>玄戒 O1 实测《原神》平均功耗比骁龙 8 Elite 高 0.2W、1% 低帧更差；评论<q>游戏表现差强人意</q>。</li>
+        </ul>
+      </div>
+      <div class="card voice">
+        <h4><span class="n">B</span>下游客户：用订单和自研投票</h4>
+        <ul>
+          <li><b>云厂商自研 ASIC「去英伟达化」</b>博通 2025 营收 397 亿美元（+30%），定制 AI 芯片与 AI 网络大爆发——客户在找第二供应。<span class="ref">[4]</span></li>
+          <li><b>抢先进封装产能</b>CoWoS 供不应求：台积电 2026 年底月产能目标 11.5–12.5 万片（2024 年约 3.2–4 万片）；日月光先进封测营收目标翻倍到 32 亿美元。<span class="ref">[6]</span></li>
+          <li><b>买不到 EUV</b>出口管制下，中国大陆光刻机国产化率不足 1%，先进制程扩产受限。<span class="ref">[3]</span></li>
+          <li><b>对国产替代的隐含要求</b>稳定供货、生态兼容、良率可预期（定性判断，缺量化数据 → 见信息缺口）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <b>企业宣传 vs 真实需求：</b>厂商讲「算力、制程、参数」，而终端和客户真正在意的是四件事——<b>买得到</b>（不缺货、不溢价）、<b>用得省</b>（能效/功耗/散热）、<b>信得过</b>（品控）、<b>不被卡脖子</b>（供应多元）。这四条正好对应行业当下的四块短板。
+    </div>
+  </section>
+
+  <!-- ============ 05 钱流向 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>钱流向哪里：毛利率地图</h2></div>
+    <p class="takeaway">同一条产业链，毛利率从 <b>-17%</b>（国产硅片）到 <b>89%</b>（EDA）差出 100 个百分点。<b>越不可替代越赚钱</b>；先进封装是凭空长出来的新利润池。</p>
+    <div class="split">
+      <div class="card pad">
+        <h4>2025 年各环节代表公司毛利率（%）</h4>
+        <div class="bar-row"><div class="lbl">EDA<small>华大九天</small></div><div class="track"><div class="fill green" style="width:99%"></div></div><div class="val">89.3%</div></div>
+        <div class="bar-row"><div class="lbl">设计<small>英伟达（FY2026）</small></div><div class="track"><div class="fill green" style="width:79%"></div></div><div class="val">71.1%</div></div>
+        <div class="bar-row"><div class="lbl">设备<small>KLA</small></div><div class="track"><div class="fill green" style="width:67%"></div></div><div class="val">60.3%</div></div>
+        <div class="bar-row"><div class="lbl">代工<small>台积电</small></div><div class="track"><div class="fill green" style="width:66.6%"></div></div><div class="val">59.9%</div></div>
+        <div class="bar-row"><div class="lbl">设备<small>ASML</small></div><div class="track"><div class="fill" style="width:58.7%"></div></div><div class="val">52.8%</div></div>
+        <div class="bar-row"><div class="lbl">封测 · 先进封装<small>摩根士丹利测算</small></div><div class="track"><div class="fill accent" style="width:57%"></div></div><div class="val">48–55%</div></div>
+        <div class="bar-row"><div class="lbl">设备<small>北方华创</small></div><div class="track"><div class="fill" style="width:44.6%"></div></div><div class="val">40.1%</div></div>
+        <div class="bar-row"><div class="lbl">代工<small>中芯国际</small></div><div class="track"><div class="fill amber" style="width:23.3%"></div></div><div class="val">21.0%</div></div>
+        <div class="bar-row"><div class="lbl">封测 · 传统<small>长电科技</small></div><div class="track"><div class="fill red" style="width:15.8%"></div></div><div class="val">14.2%</div></div>
+        <div class="note">口径：2025 全年公司年报/财报；先进封装为摩根士丹利测算区间 <span class="ref">[18]</span>；KLA/AMAT 等来自行业汇总 <span class="ref">[3][6]</span>。材料环节最苦：沪硅产业毛利率 -17.1%，国外 SUMCO 约 10% <span class="ref">[2]</span>。</div>
+      </div>
+      <div class="card pad">
+        <h4>谁掌握定价权</h4>
+        <ul class="insights">
+          <li><b>EDA 三巨头</b>（Synopsys / Cadence / Siemens EDA）占全球 74–85%，毛利率 80%+，靠迁移成本收租 <span class="ref">[17]</span>。</li>
+          <li><b>英伟达</b> 毛利率 71.1%（前一年 75.0%，已回落），云厂自研 ASIC 是长期威胁 <span class="ref">[8][4]</span>。</li>
+          <li><b>台积电</b> 制造环节唯一 59.9% 毛利率：先进制程 + CoWoS 稀缺，客户<q>不愿也不敢迁移</q> <span class="ref">[9][17]</span>。</li>
+          <li><b>ASML</b> EUV 100% 垄断，议价权极强；但受出口管制约束，2026 毛利率指引 51–53% 略降 <span class="ref">[7]</span>。</li>
+          <li><b>中芯 / 北方华创</b> 赚的是国产替代的战略钱：中芯满产但折旧压毛利，北方华创利润在为新品类让路（净利 -1.8%）<span class="ref">[10][11]</span>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 交叉印证 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>交叉印证：不同来源互相打脸了吗</h2></div>
+    <p class="takeaway">同一结论至少找 <b>2 个独立来源</b>；对不上就标 ⚠️，先把口径差异写清楚，不强行统一。</p>
+    <div class="card" style="overflow:hidden">
+      <table class="cross">
+        <thead><tr><th>结论</th><th>来源 A</th><th>来源 B</th><th style="width:18%">结果</th></tr></thead>
+        <tbody>
+          <tr><td>AI 是 2025 年主增长引擎</td><td>SIA：全球 +25.6%，逻辑 +39.9%、存储 +34.8% <span class="ref">[1]</span></td><td>台积电 HPC 占 58% <span class="ref">[9]</span>；英伟达数据中心占 90% <span class="ref">[8]</span></td><td><span class="badge ok">✅ 印证</span></td></tr>
+          <tr><td>利润池在 EDA / 高端设计 / 领先制程</td><td>公司年报毛利率 <span class="ref">[7][8][9][11]</span></td><td>行业汇总与券商口径 <span class="ref">[17][18]</span></td><td><span class="badge ok">✅ 印证</span></td></tr>
+          <tr><td>先进封装是新的利润池</td><td>台积电 / 日月光先进封装扩产 <span class="ref">[9][6]</span></td><td>摩根士丹利：AI 专属先进封装毛利率 48–55% <span class="ref">[18]</span></td><td><span class="badge ok">✅ 印证</span><span class="badge-sub">毛利率为单源 B 级</span></td></tr>
+          <tr><td>国产设备替代在提速</td><td>SEMI 口径：国产化率 21% <span class="ref">[3]</span></td><td>工信部/海关口径：约 28%，新建产线 55% <span class="ref">[3]</span></td><td><span class="badge warn">⚠️ 矛盾</span><span class="badge-sub">口径不同（全国市场 vs 新建产线）</span></td></tr>
+          <tr><td>2026 年市场规模</td><td>WSTS / SIA：9,750 亿美元 <span class="ref">[1]</span></td><td>Gartner：1.56 万亿美元（存储涨价假设）</td><td><span class="badge warn">⚠️ 矛盾</span><span class="badge-sub">差异几乎全在存储价格假设</span></td></tr>
+          <tr><td>英伟达 2025 营收</td><td>TrendForce 自然年：2,057 亿美元 <span class="ref">[4]</span></td><td>公司 FY2026：2,159 亿美元 <span class="ref">[8]</span></td><td><span class="badge warn">⚠️ 口径差</span><span class="badge-sub">财年 vs 自然年</span></td></tr>
+          <tr><td>台积电毛利率</td><td>法说会：59.9%（新台币）</td><td>美股年报：58.72%（美元）<span class="ref">[9]</span></td><td><span class="badge warn">⚠️ 口径差</span></td></tr>
+          <tr><td>中国晶圆产能占全球</td><td>内资 20% / 含外资 30% / 代工口径 34.4%</td><td>多家机构 <span class="ref">[5]</span></td><td><span class="badge warn">⚠️ 矛盾</span><span class="badge-sub">是否含外资在华产线</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 07 缺口 + 08 来源 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>信息缺口与来源</h2></div>
+    <p class="takeaway">没查到的如实写；下一步知道去哪查，比「看起来完整」更重要。</p>
+    <div class="two-col">
+      <div class="card gaps">
+        <ol>
+          <li>各家头部公司 <b>2025 具体在招岗位数 / 扩招比例</b>的一手招聘页数据（目前只有行业汇总）。</li>
+          <li>消费者差评<b>缺系统抽样</b>（多为媒体报道与单点评测）；小红书 / 电商评论未直接抓取。</li>
+          <li>材料（光刻胶、特气）与封测非上市公司的全年毛利率未查全。</li>
+          <li>国产替代的「兼容性 / 生态」问题缺少量化数据。</li>
+        </ol>
+        <div class="next"><b>下一步：</b>公司官网「加入我们」/ 校招公告数岗位；黑猫投诉 + 电商评论区按型号抽样；ASML / 中芯 / 北方华创 2025 年报看客户集中度、折旧、合同负债；台积电法说会看 CoWoS 产能与价格。</div>
+      </div>
+      <div class="card sources">
+        <ol>
+          <li>[1] SIA / 上海证券报 · 2026-02-06</li>
+          <li>[2] SEMI《半导体材料市场报告》· 2026-05-13</li>
+          <li>[3] SEMI WWSEMS 全球设备统计（汇总）· 2026</li>
+          <li>[4] 证券时报 / TrendForce · 2026-04-02</li>
+          <li>[5] TrendForce 2025 晶圆代工排名（汇总）</li>
+          <li>[6] 爱集微 / 芯思想研究院 · 2026</li>
+          <li>[7] ASML 2025 全年财报 · 2026-01-28</li>
+          <li>[8] NVIDIA FY2026 财报 / SEC · 2026-02-25</li>
+          <li>[9] 台积电 2025 法说会 / 年报 · 2026-01-15</li>
+          <li>[10] 中芯国际 2025 Q4 业绩 · 2026-02-10</li>
+          <li>[11] 北方华创 2025 年报（证券时报）· 2026-04-17</li>
+          <li>[12] 猎聘 / 第一财经（中新经纬）· 2026-10-22</li>
+          <li>[13] 智联招聘 / 校招汇总 · 2026</li>
+          <li>[14] 澎湃 / 半导体产业纵横 · 2025</li>
+          <li>[15] 新京报贝壳财经 · 2025-04-16</li>
+          <li>[16] 第一财经 / 济南时报（长鑫）· 2026-06</li>
+          <li>[17] SemiAnalysis（华尔街见闻）· 2026-07</li>
+          <li>[18] 摩根士丹利（转引）· 先进封装毛利率</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>本内容用于行业入门学习，不构成投资建议。</span>
+    <span>行业学习 skill · 五步拼图法（灵感来自小红书 @秋月梨Annie）· 2026-12-29</span>
+  </footer>
+</div>
+</body>
+</html>
